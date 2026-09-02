@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>NASA Inspired Rover &mdash; Open Source 3D Printed Rover</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+          background:#0d1117;color:#e6edf3;min-height:100vh}
+    a{color:#388bfd;text-decoration:none}a:hover{text-decoration:underline}
+    .top-nav{background:#010409;border-bottom:1px solid #21262d;padding:0 40px;
+              display:flex;align-items:center;overflow-x:auto}
+    .top-nav a,.top-nav span{display:inline-block;padding:10px 16px;font-size:0.82rem;
+                               white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s}
+    .top-nav a{color:#8b949e}.top-nav a:hover{color:#f0f6fc;text-decoration:none}
+    .top-nav a.active{color:#f0f6fc;border-bottom-color:#388bfd}
+    .top-nav a.home{color:#f0f6fc;font-weight:700;padding-right:20px;
+                     border-right:1px solid #21262d;margin-right:4px}
+    .top-nav span{color:#484f58;cursor:default}
+    header{background:#161b22;border-bottom:1px solid #30363d;padding:32px 40px}
+    header h1{font-size:1.8rem;font-weight:700;color:#f0f6fc;line-height:1.3}
+    header p{color:#8b949e;font-size:0.9rem;margin-top:8px;max-width:680px;line-height:1.7}
+    .wip-badge{display:inline-block;background:#9a3412;color:#fff;font-size:0.7rem;
+                font-weight:600;padding:2px 10px;border-radius:12px;margin-left:10px;vertical-align:middle}
+    .gh-btn{display:inline-flex;align-items:center;gap:6px;background:#238636;color:#fff;
+             font-size:0.83rem;font-weight:600;padding:8px 18px;border-radius:6px;
+             transition:background .2s;margin-top:16px;border:none}
+    .gh-btn:hover{background:#2ea043;text-decoration:none;color:#fff}
+    main{max-width:1200px;margin:0 auto;padding:40px}
+    .hero{margin-bottom:36px;border-radius:12px;overflow:hidden;border:1px solid #30363d}
+    .hero img{width:100%;display:block}
+    .wip-notice{background:#161b22;border:1px solid #f97316;border-radius:8px;
+                 padding:16px 20px;margin-bottom:40px;font-size:0.85rem;color:#fdba74;line-height:1.7}
+    .wip-notice strong{color:#fb923c;display:block;margin-bottom:4px;font-size:0.9rem}
+    .sh{display:flex;align-items:baseline;gap:12px;margin:0 0 20px}
+    .sh h2{font-size:1.1rem;font-weight:600;color:#f0f6fc}
+    .badge{font-size:0.72rem;padding:2px 10px;border-radius:12px;font-weight:600;white-space:nowrap}
+    .badge.buy{background:#9a3412;color:#fff}
+    .section-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+                    gap:16px;margin-bottom:48px}
+    .sec-card{background:#161b22;border:1px solid #30363d;border-radius:8px;
+               padding:20px;display:flex;flex-direction:column;gap:8px;
+               transition:border-color .2s,transform .15s}
+    a.sec-card:hover{border-color:#388bfd;transform:translateY(-2px);text-decoration:none}
+    .sec-card.placeholder{opacity:0.4;cursor:default;pointer-events:none}
+    .sec-icon{font-size:1.5rem}
+    .sec-title{font-size:1rem;font-weight:700;color:#f0f6fc}
+    .sec-desc{font-size:0.79rem;color:#8b949e;line-height:1.5}
+    .sec-count{font-size:0.72rem;background:#238636;color:#fff;
+                padding:2px 9px;border-radius:10px;font-weight:600;align-self:flex-start}
+    .sec-count-tbd{font-size:0.72rem;background:#30363d;color:#8b949e;
+                    padding:2px 9px;border-radius:10px;font-weight:600;align-self:flex-start}
+    .spec-table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:0.84rem}
+    .spec-table th{background:#161b22;color:#8b949e;font-weight:600;
+                    text-align:left;padding:10px 14px;border-bottom:2px solid #30363d}
+    .spec-table td{padding:10px 14px;border-bottom:1px solid #21262d;color:#e6edf3;vertical-align:top}
+    .spec-table tr:hover td{background:#161b22}
+    .qty{color:#f0f6fc;font-weight:700;white-space:nowrap}
+    .src{font-size:0.79rem;color:#8b949e}.src a{color:#388bfd}
+    .more-note{font-size:0.8rem;color:#484f58;font-style:italic;margin-top:8px}
+    footer{text-align:center;padding:40px;color:#484f58;font-size:0.78rem;
+            border-top:1px solid #21262d;margin-top:60px;line-height:2}
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="index.html" class="home active">&#x1F916; Rover</a>
+  <a href="ws/ws.html">Wheel &amp; Suspension</a>
+  <a href="body/body.html">Body</a>
+  <a href="camera/camera.html">Camera</a><a href="arm/arm.html">Arm</a><a href="sbp/sbp.html">Other Body Parts</a>
+</nav>
+<header>
+  <h1>NASA Inspired Rover <span class="wip-badge">Work in Progress</span></h1>
+  <p style="color:#8b949e;font-size:0.88rem;line-height:1.7;margin-top:12px">An open source, 3D printable 6-wheel rocker-bogie rover inspired by NASA&rsquo;s Perseverance. All printable parts are available as 3MF files in the main GitHub repository. This project is focused specifically on being able to print the Rover. I did not design this rover. I am merely trying to make it easier to print. The original rover can be found <a href="https://github.com/ahil01/Nasa-Rover" target="_blank">here</a>.</p>
+  <p style="color:#8b949e;font-size:0.88rem;line-height:1.7;margin-top:12px">I am slowly going through each component. The grand majority appear ready to print. However, I have found that some need repairs or alterations. Some have broken object files and need major object repair. Those require more work. Other&rsquo;s need alterations so they work as intended. For now my main focus is on getting the wheels &amp; suspension as clean as possible. If you want to jump in and help please reach out. I am an absolute beginner and could definitely use the help.</p>
+  <p style="color:#8b949e;font-size:0.88rem;line-height:1.7;margin-top:12px">This guide is here to provide the basics to be able to print and build the rover and the basics for the types of motors and servos that will fit. This will not cover wiring or needed control board and programming. In fact, I could use any help or suggestions you have in this regard! My plan is to build the basics, wheels and main body, and slowly start building out. I&rsquo;ll be learning and tackling the wiring and programming as I go along with my 8 year old son.</p>
+  <a class="gh-btn" href="https://github.com/hermsdad/Nasa-Rover/tree/main" target="_blank">&#x2B07; View on GitHub</a>
+</header>
+<main>
+  <div class="hero">
+    <img src="other/rover_hero.png" alt="NASA Inspired 6-wheel rocker-bogie rover">
+  </div>
+  <div class="wip-notice">
+    <strong>&#x1F6A7; Work in Progress</strong>
+    This rover is actively being designed and built. Parts, documentation, and sections will be
+    added and updated as the build progresses. Some parts may be duplicates or subject to change
+    once physical prints are verified.<br><br>
+    Questions or want to contribute?
+    <a href="https://github.com/hermsdad/Nasa-Rover/tree/main" target="_blank">Reach out on GitHub</a>.
+  </div>
+  <div class="sh"><h2>&#x1F4C2; Parts by Section</h2></div>
+  <div class="section-cards">
+    <a class="sec-card" href="ws/ws.html">
+      <div class="sec-icon">&#x2699;&#xFE0F;</div>
+      <div class="sec-title">Wheel &amp; Suspension</div>
+      <div class="sec-desc">6-wheel rocker-bogie suspension with internal wiring.</div>
+      <span class="sec-count">103 printable parts</span>
+    </a>
+    <a class="sec-card" href="body/body.html">
+      <div class="sec-icon">&#x1F4E6;</div>
+      <div class="sec-title">Body</div>
+      <div class="sec-desc">Main rover body panels.</div>
+      <span class="sec-count">7 printable parts</span>
+    </a>
+    <a class="sec-card" href="camera/camera.html">
+      <div class="sec-icon">&#x1F4F7;</div>
+      <div class="sec-title">Camera</div>
+      <div class="sec-desc">Camera mount, tilt, and rotation system.</div>
+      <span class="sec-count">26 printable parts</span>
+    </a>
+    <a class="sec-card" href="arm/arm.html">
+      <div class="sec-icon">&#x1F9BE;</div>
+      <div class="sec-title">Arm</div>
+      <div class="sec-desc">5-axis arm with grip.</div>
+      <span class="sec-count">28 printable parts</span>
+    </a>
+    <a class="sec-card" href="sbp/sbp.html">
+      <div class="sec-icon">&#x1F527;</div>
+      <div class="sec-title">Other Body Parts</div>
+      <div class="sec-desc">Tank, antenna, mirror, cooling, solar and side mount parts.</div>
+      <span class="sec-count">47 printable parts</span>
+    </a>
+  </div>
+  <div class="sh">
+    <h2>&#x1F6D2; Parts to Purchase</h2>
+    <span class="badge buy">Hardware</span>
+  </div>
+  <p style="color:#8b949e;font-size:0.85rem;margin-bottom:20px;line-height:1.6">
+    The following hardware must be purchased. Order the exact part or a dimensionally equivalent substitute.
+    More purchased parts will be listed here as additional sections are completed.
+  </p>
+  <table class="spec-table">
+    <thead><tr><th>Part</th><th>Qty</th><th>Specification / Notes</th><th>Section</th></tr></thead>
+    <tbody>
+      <tr><td><strong>DC Drive Motors</strong></td><td class="qty">6&times;</td><td class="src">JGA25-370 with encoder, GA25-370, or similar 25mm x 69mm motor.</td><td class="src"><a href="ws/ws.html">Wheel &amp; Suspension</a></td></tr>
+      <tr><td><strong>Wheel Mounting Hub</strong></td><td class="qty">6&times;</td><td class="src">Wheel Motors may require HD Pololu universal aluminum mounting hub for 4mm shaft m3 holes.</td><td class="src"><a href="ws/ws.html">Wheel &amp; Suspension</a></td></tr>
+      <tr><td><strong>Servos</strong></td><td class="qty">10&times;</td><td class="src">MG996R or DS3218 Pro 20KG 180-Degree Digital Servo. I'm using the MG996R for the camera and arm servo's but the DS3218 for the wheels. May switch up or upgrade.</td><td class="src"><a href="ws/ws.html">Wheel &amp; Suspension</a>, <a href="arm/arm.html">Arm</a>, <a href="camera/camera.html">Camera</a>, <a href="sbp/sbp.html#mirror">Mirror</a></td></tr>
+      <tr><td><strong>Servo Horn</strong></td><td class="qty">10&times;</td><td class="src">Not all servos may require generic 25T Disc Servo Horns so quantity may be off.</td><td class="src"><a href="ws/ws.html">Wheel &amp; Suspension</a>, <a href="arm/arm.html">Arm</a>, <a href="camera/camera.html">Camera</a>, <a href="sbp/sbp.html#mirror">Mirror</a></td></tr>
+      <tr><td><strong>Servo Bolts</strong></td><td class="qty">40&times;</td><td class="src">Standard servo mounting bolt &mdash; This is likely an M3 bolt/screw but unsure until build time.</td><td class="src"><a href="ws/ws.html">Wheel &amp; Suspension</a>, <a href="arm/arm.html">Arm</a>, <a href="camera/camera.html">Camera</a>, <a href="sbp/sbp.html#mirror">Mirror</a></td></tr>
+      <tr><td><strong>Ball Bearing 608RS</strong></td><td class="qty">5&times;</td><td class="src">608RS or equivalent.</td><td class="src"><a href="ws/ws.html">Wheel &amp; Suspension</a>, <a href="camera/camera.html">Camera</a></td></tr>
+      <tr><td><strong>Ball Bearing 6005RS</strong></td><td class="qty">3&times;</td><td class="src">6005RS or equivalent &mdash; main linkage arm pivots.</td><td class="src"><a href="ws/ws.html">Wheel &amp; Suspension</a></td></tr>
+      <tr><td><strong>ESP32-Cam</strong></td><td class="qty">1&times;</td><td class="src">Generic ESPCam mount so lots of choices out there.</td><td class="src"><a href="camera/camera.html">Camera</a></td></tr>
+      <tr><td><strong>M3 Nuts</strong></td><td class="qty">12&times;</td><td class="src">Standard M3 hex nuts (90592A085 or equivalent).</td><td class="src"><a href="ws/ws.html">Wheel &amp; Suspension</a></td></tr>
+    </tbody>
+  </table>
+</main>
+<footer>
+  NASA Inspired Rover &mdash; Open Source 3D Printable Project<br>
+  <a href="https://github.com/hermsdad/Nasa-Rover/tree/main" target="_blank">github.com/hermsdad/Nasa-Rover</a><br>
+  Work in Progress &mdash; Questions? Reach out on GitHub
+</footer>
+</body>
+</html>
